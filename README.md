@@ -88,3 +88,24 @@ python src/parse_fortnite_tracker.py
 
 # 3. Run statistical hypothesis tests & regenerate all figures
 python src/run_full_analysis.py
+
+## Machine Learning & Counterfactual Modeling
+
+To test whether the behavioral shift after quitting YouTube is quantitatively separable and to estimate the opportunity cost of burnout, we trained supervised models using 5-Fold Stratified Cross-Validation (matching DSA210 Weeks 7–8).
+
+### Behavioral Regime Classification (Clip Sessions, N = 2,310)
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Dummy Baseline (Majority) | 0.735 | 0.000 | 0.000 | 0.000 | 0.500 |
+| Logistic Regression (Scaled) | 0.755 | 0.647 | 0.180 | 0.280 | 0.716 |
+| Decision Tree (Pruned, d=4) | 0.824 | 0.669 | 0.668 | 0.668 | 0.900 |
+| k-NN (k=25, Scaled) | 0.889 | 0.802 | 0.773 | 0.787 | 0.954 |
+| **Random Forest (200 trees)** | **0.901** | **0.831** | **0.788** | **0.808** | **0.969** |
+
+![ROC Curves and Tree Pruning](figures/04_ml_regime_roc_and_pruning.png)
+![Interpretable Decision Tree Rules](figures/05_interpretable_regime_tree.png)
+
+### Counterfactual Burnout Simulation (Ridge Regression)
+Training a Ridge Regression model on the 14 pre-break months (`Nov 2019 – Dec 2020`) and projecting a sustained Prime Era cadence (`8` uploads/month, `30%` edited highlights) through `Nov 2023` estimates **35,207 cumulative views** versus **16,761 actual views**—a burnout opportunity cost of **+18,446 views (+110.1%)**.
+
+![Counterfactual Channel Growth](figures/06_counterfactual_channel_growth.png)
