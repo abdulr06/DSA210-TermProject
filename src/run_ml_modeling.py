@@ -228,3 +228,42 @@ ax.set_title("Counterfactual Simulation: Actual Channel Growth vs. Sustained Pri
 ax.legend(loc="upper left")
 ax.grid(True, alpha=0.3)
 save_and_show(fig, "06_counterfactual_channel_growth.png")
+
+# %%
+# 5. RANDOM FOREST DIAGNOSTICS: CONFUSION MATRIX & FEATURE IMPORTANCES
+from sklearn.metrics import confusion_matrix
+
+rf_clf = RandomForestClassifier(n_estimators=200, max_depth=6, random_state=42)
+y_pred_rf = cross_val_predict(rf_clf, X_clip, y_clip, cv=CV)
+cm = confusion_matrix(y_clip, y_pred_rf)
+
+rf_clf.fit(X_clip, y_clip)
+importances = pd.Series(rf_clf.feature_importances_, index=X_clip.columns).sort_values()
+
+fig = Figure(figsize=(13, 5))
+FigureCanvasAgg(fig)
+ax1, ax2 = fig.subplots(1, 2)
+
+# Left panel: Confusion Matrix
+im = ax1.imshow(cm, cmap="Blues")
+labels = ["Creator Era", "Post-Creator"]
+ax1.set_xticks([0, 1])
+ax1.set_yticks([0, 1])
+ax1.set_xticklabels(labels, fontweight="bold")
+ax1.set_yticklabels(labels, fontweight="bold")
+ax1.set_xlabel("Predicted Label", fontweight="bold")
+ax1.set_ylabel("Actual Label", fontweight="bold")
+ax1.set_title("Random Forest Confusion Matrix (5-Fold CV)", fontsize=11.5, fontweight="bold")
+
+for i in range(2):
+    for j in range(2):
+        color = "white" if cm[i, j] > cm.max() / 2 else "black"
+        ax1.text(j, i, f"{cm[i, j]:,}", ha="center", va="center", color=color, fontsize=13, fontweight="bold")
+
+# Right panel: Feature Importances
+ax2.barh(importances.index, importances.values, color="#2563eb", alpha=0.85)
+ax2.set_xlabel("Relative Importance (Gini)", fontweight="bold")
+ax2.set_title("Top Behavioral Signals Separating Creator vs. Post-Creator Play", fontsize=11.5, fontweight="bold")
+ax2.grid(True, axis="x", alpha=0.3)
+
+save_and_show(fig, "07_rf_diagnostics.png")
