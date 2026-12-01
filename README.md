@@ -109,3 +109,16 @@ To test whether the behavioral shift after quitting YouTube is quantitatively se
 Training a Ridge Regression model on the 14 pre-break months (`Nov 2019 – Dec 2020`) and projecting a sustained Prime Era cadence (`8` uploads/month, `30%` edited highlights) through `Nov 2023` estimates **35,207 cumulative views** versus **16,761 actual views**—a burnout opportunity cost of **+18,446 views (+110.1%)**.
 
 ![Counterfactual Channel Growth](figures/06_counterfactual_channel_growth.png)
+
+## Limitations & Future Work
+- **Single-Creator Generalizability:** All datasets reflect one creator's longitudinal trajectory (`2018–2026`); behavioral thresholds (e.g., clip session density) are personal rather than universal.
+- **Sample Size Constraints:** While clip-level classification has `N = 2,310` samples, video-level (`N = 124`) and seasonal (`N = 32`) analyses have smaller sample sizes, mitigated via 5-fold stratified cross-validation and non-parametric tests.
+- **Counterfactual Assumptions:** The Ridge Regression projection assumes stable YouTube recommendation dynamics from `2021–2023` and does not model external algorithm shifts.
+
+
+## Reproduction Steps
+```bash
+pip install -r requirements.txt
+python src/prepare_ml_features.py
+python src/run_full_analysis.py
+python src/run_ml_modeling.py
