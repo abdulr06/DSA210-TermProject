@@ -233,19 +233,37 @@ save_and_show(fig, "06_counterfactual_channel_growth.png")
 # 5. RANDOM FOREST DIAGNOSTICS: CONFUSION MATRIX & FEATURE IMPORTANCES
 from sklearn.metrics import confusion_matrix
 
+rf_label_map = {
+    "hour": "Hour of Day (0-23)",
+    "hour_sin": "Hour of Day (Sine)",
+    "hour_cos": "Hour of Day (Cosine)",
+    "day_of_week": "Day of Week",
+    "is_weekend": "Weekend Session",
+    "duration_sec": "Clip Duration (sec)",
+    "file_size_mb": "Clip File Size (MB)",
+    "session_clip_count": "Clips per Session",
+    "capped_gap_min": "Minutes Between Clips",
+}
+
 rf_clf = RandomForestClassifier(n_estimators=200, max_depth=6, random_state=42)
 y_pred_rf = cross_val_predict(rf_clf, X_clip, y_clip, cv=CV)
 cm = confusion_matrix(y_clip, y_pred_rf)
 
 rf_clf.fit(X_clip, y_clip)
-importances = pd.Series(rf_clf.feature_importances_, index=X_clip.columns).sort_values()
+importances = (
+    pd.Series(rf_clf.feature_importances_, index=X_clip.columns)
+    .rename(index=rf_label_map)
+    .sort_values()
+)
+print("\n=== RANDOM FOREST FEATURE IMPORTANCES ===")
+print(importances.sort_values(ascending=False).round(4).to_string())
 
 fig = Figure(figsize=(13, 5))
 FigureCanvasAgg(fig)
 ax1, ax2 = fig.subplots(1, 2)
 
 # Left panel: Confusion Matrix
-im = ax1.imshow(cm, cmap="Blues")
+ax1.imshow(cm, cmap="Blues")
 labels = ["Creator Era", "Post-Creator"]
 ax1.set_xticks([0, 1])
 ax1.set_yticks([0, 1])
