@@ -12,18 +12,18 @@
 Between November 2019 and November 2023, I ran a Fortnite gaming channel on YouTube. Like a lot of small creators, I uploaded consistently at first, hit a peak, slowed down, and eventually stopped posting altogether, even though I kept playing the game for years afterward.
 
 To find out what actually caused the channel to die, I combined three personal datasets covering 8 years of activity:
-* **2,769 local gameplay clips** (`2,310` playable, saved between Sep 2018 and Nov 2026)
-* **32 seasons of Fortnite Tracker stats** (`8,039` matches and `1,117` hours played)
-* **4 years of YouTube Studio analytics** (`130` total videos, `124` dated uploads, and `16,761` views)
+- **2,769 local gameplay clips** (`2,310` playable, saved between Sep 2018 and Nov 2026)
+- **32 seasons of Fortnite Tracker stats** (`8,039` matches and `1,117` hours played)
+- **4 years of YouTube Studio analytics** (`130` total videos, `124` dated uploads, and `16,761` views)
 
 The goal was to test three explanations for why I quit: getting worse at the game, getting punished by the YouTube algorithm, or burning out from the work of hunting clips and editing videos.
 
 ### Main Findings
-* **Playing for content hurt my win rate ($p = 0.0222$):** My seasonal win rate rose from **8.04%** during my active YouTube prime (`Ch.2 S2-S8`) to **13.23%** after I quit (`Ch.4 OG-Ch.7 S5`). Match volume did not explain this jump ($r = -0.174, p = 0.3413$).
-* **Uploads dropped before views did ($p = 0.0001$):** Change-point detection pins the exact drop in upload consistency to **December 2020**. Monthly uploads from the previous month strongly correlate with the next month's views ($r = 0.739, p < 0.0001$), pointing to upload fatigue rather than sudden algorithmic drop-off.
-* **High-effort videos worked best, but I stopped making them:** Edited highlights and montages (`n = 24`) pulled the highest median views (`140.0`) and click-through rate (`9.36%`). Casual unedited uploads (`n = 95`) made up over three-quarters of my dated videos, yet earned 41% fewer median views (`83.0`).
-* **My play schedule changed completely after quitting:** Afternoon (`13:00-15:00`) and late-night (`22:00`) clip-grinding spikes disappeared after November 2023. Almost all play moved into a single evening window (`17:00-21:00`).
-* **A Random Forest classifier separates Creator vs. Post-Creator sessions with `0.969` ROC-AUC:** Session clip density, clip duration, and time of day alone distinguish the two eras with 90.1% accuracy across 5-fold cross-validation.
+- **Playing for content hurt my win rate ($p = 0.0222$):** My seasonal win rate rose from **8.04%** during my active YouTube prime (`Ch.2 S2-S8`) to **13.23%** after I quit (`Ch.4 OG-Ch.7 S5`). Match volume did not explain this jump ($r = -0.174, p = 0.3413$).
+- **Uploads dropped before views did ($p = 0.0001$):** Change-point detection pins the exact drop in upload consistency to **December 2020**. Monthly uploads from the previous month strongly correlate with the next month's views ($r = 0.739, p < 0.0001$), pointing to upload fatigue rather than sudden algorithmic drop-off.
+- **High-effort videos worked best, but I stopped making them:** Edited highlights and montages (`n = 24`) pulled the highest median views (`140.0`) and click-through rate (`9.36%`). Casual unedited uploads (`n = 95`) made up over three-quarters of my dated videos, yet earned 41% fewer median views (`83.0`).
+- **My play schedule changed completely after quitting:** Afternoon (`13:00-15:00`) and late-night (`22:00`) clip-grinding spikes disappeared after November 2023. Almost all play moved into a single evening window (`17:00-21:00`).
+- **A Random Forest classifier separates Creator vs. Post-Creator sessions with `0.969` ROC-AUC:** Across 9 clip and session features, session clip density, time of day, and clip file size lead the way in distinguishing the two eras with 90.1% accuracy in 5-fold cross-validation.
 
 ---
 
@@ -37,9 +37,9 @@ To test whether hunting for flashy clips dragged down my match results, I split 
 | **2. Channel Decay** | Ch.3 S1 - Ch.4 S4 *(Dec 2021 - Nov 2023)* | 8 | 2,223 | 277.9 | 335.9h | 9.71% | 24.94% |
 | **3. Post-Creator** | Ch.4 OG - Ch.7 S5 *(Nov 2023 - Nov 2026)* | 17 | 2,370 | 139.4 | 290.6h | **13.23%** | **31.22%** |
 
-* **Kruskal-Wallis test across all 3 eras (Win %):** $H = 6.803, p = 0.0333$
-* **Mann-Whitney U test (Prime Creator vs. Post-Creator Win %):** $U = 23.0, p = 0.0222$
-* **Spearman correlation (Matches Played vs. Win %):** $r = -0.174, p = 0.3413$
+- **Kruskal-Wallis test across all 3 eras (Win %):** $H = 6.803, p = 0.0333$
+- **Mann-Whitney U test (Prime Creator vs. Post-Creator Win %):** $U = 23.0, p = 0.0222$
+- **Spearman correlation (Matches Played vs. Win %):** $r = -0.174, p = 0.3413$
 
 Even though I played far fewer matches per season after quitting YouTube, my win rate and top-tier placement rate both climbed significantly. Playing to win is very different from taking risky fights just to record a highlight clip.
 
@@ -51,9 +51,9 @@ Even though I played far fewer matches per season after quitting YouTube, my win
 
 Using daily and monthly YouTube Studio logs (`Nov 1, 2019 - Nov 1, 2023`), I checked whether audience interest died on its own or followed my drop in posting frequency:
 
-* **Same-month uploads vs. views (Spearman):** $r = 0.916, p < 0.0001$
-* **Prior-month uploads ($t-1$) vs. current views ($t$) (Spearman):** $r = 0.739, p < 0.0001$
-* **Structural break in monthly uploads (SSE change-point + Mann-Whitney U):** **`2020-12`** ($p = 0.0001$)
+- **Same-month uploads vs. views (Spearman):** $r = 0.916, p < 0.0001$
+- **Prior-month uploads ($t-1$) vs. current views ($t$) (Spearman):** $r = 0.739, p < 0.0001$
+- **Structural break in monthly uploads (SSE change-point + Mann-Whitney U):** **`2020-12`** ($p = 0.0001$)
 
 Upload frequency broke in December 2020, well before total channel views flattened out. The channel slowed down because I stopped feeding it uploads.
 
@@ -85,7 +85,7 @@ Comparing clip timestamps before and after November 2, 2023 shows a clear routin
 To test how distinct my Creator and Post-Creator play sessions actually are, and to estimate what burnout cost the channel in views, I trained several supervised models using 5-fold stratified cross-validation (`notebooks/02_ml_modeling.ipynb`).
 
 ### Classifying Creator vs. Post-Creator Play Sessions (`N = 2,310` clips)
-Each playable clip was grouped into a session (using a 45-minute gap threshold) and described using cyclical time of day (`hour_sin`, `hour_cos`), day of week, clip duration, file size, session clip count, and time since the previous clip.
+Each playable clip was grouped into a session (using a 45-minute gap threshold) and described using time of day (`hour`, `hour_sin`, `hour_cos`), day of week, weekend indicator, clip duration, file size, session clip count, and time since the previous clip.
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -117,14 +117,12 @@ I also tested whether pre-upload metadata alone (upload cadence, rolling 30-day 
 
 Every model beats the `52.4%` majority baseline by roughly `16-19` percentage points, showing that upload consistency and format genuinely matter. Two patterns stand out: predicting individual video performance (`0.802` best AUC) is noticeably noisier than classifying play sessions (`0.969` AUC) because thumbnails and YouTube recommendations are outside the feature set, and on a small dataset (`N = 124`), lower-variance models (`k-NN` and a shallow pruned tree) slightly edge out Random Forest.
 
-![Random Forest Confusion Matrix and Feature Importances](figures/07_rf_diagnostics.png)
-
 ### Counterfactual "What-If" Growth Simulation (Ridge Regression)
 Using the 14 months before the December 2020 cadence break (`Nov 2019 - Dec 2020`), I fit a Ridge Regression model on monthly uploads, highlight share, and lagged views/uploads. I then simulated what the channel would have reached by November 2023 if I had kept up a steady Prime cadence (`8` uploads/month, `30%` edited highlights):
 
-* **Actual cumulative views (Nov 2023):** `16,761`
-* **Projected no-burnout views (Nov 2023):** `35,207`
-* **Estimated cost of burnout:** `+18,446` views (`+110.1%`)
+- **Actual cumulative views (Nov 2023):** `16,761`
+- **Projected no-burnout views (Nov 2023):** `35,207`
+- **Estimated cost of burnout:** `+18,446` views (`+110.1%`)
 
 ![Counterfactual Channel Growth](figures/06_counterfactual_channel_growth.png)
 
@@ -145,9 +143,10 @@ I only started saving local clips consistently in 2023 (`2,295` clips saved in 2
 
 ## 6. Limitations
 
-* **Single-person dataset:** Everything here comes from one creator's history. Specific cutoffs (like clips per session or evening play hours) describe my habits, not every gaming creator.
-* **Small sample sizes at the video and season level:** While the clip dataset is large (`N = 2,310`), seasonal telemetry (`N = 32`) and dated videos (`N = 124`) are small. I used non-parametric tests and 5-fold stratified cross-validation to avoid overfitting.
-* **Static algorithm assumption in the counterfactual:** The Ridge Regression simulation assumes YouTube's recommendation behavior stayed roughly constant from 2021 to 2023 and does not account for shifts in Fortnite's broader popularity.
+- **Single-person dataset:** Everything here comes from one creator's history. Specific cutoffs (like clips per session or evening play hours) describe my habits, not every gaming creator.
+- **Small sample sizes at the video and season level:** While the clip dataset is large (`N = 2,310`), seasonal telemetry (`N = 32`) and dated videos (`N = 124`) are small. I used non-parametric tests and 5-fold stratified cross-validation to avoid overfitting.
+- **Clip-level splitting and capture settings:** Standard 5-fold cross-validation splits clips rather than whole gaming sessions across folds, which can give tree and neighbor models a slight boost on shared session-level features. `file_size_mb` may also partly reflect changes in recording bitrate over time rather than gameplay changes alone.
+- **Static algorithm assumption in the counterfactual:** The Ridge Regression simulation assumes YouTube's recommendation behavior stayed roughly constant from 2021 to 2023 and does not account for shifts in Fortnite's broader popularity.
 
 ---
 
@@ -171,3 +170,4 @@ python src/run_full_analysis.py
 
 # 5. Run Phase 2 ML models, diagnostics, and counterfactuals (figures 04-07)
 python src/run_ml_modeling.py
+```
