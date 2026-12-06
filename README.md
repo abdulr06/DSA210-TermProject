@@ -88,6 +88,7 @@ python src/parse_fortnite_tracker.py
 
 # 3. Run statistical hypothesis tests & regenerate all figures
 python src/run_full_analysis.py
+```
 
 ## Machine Learning & Counterfactual Modeling
 
@@ -122,3 +123,4 @@ pip install -r requirements.txt
 python src/prepare_ml_features.py
 python src/run_full_analysis.py
 python src/run_ml_modeling.py
+```
