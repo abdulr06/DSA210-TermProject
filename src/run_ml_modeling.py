@@ -1,5 +1,5 @@
 # %% [markdown]
-# # DSA210 Term Project — Phase 2: Supervised Machine Learning & Counterfactual Burnout Modeling
+# # DSA210 Term Project - Phase 2: Supervised Machine Learning & Counterfactual Burnout Modeling
 
 # %%
 import os
@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.ticker import StrMethodFormatter
 from IPython.display import Image, display
 
 from sklearn.dummy import DummyClassifier
@@ -20,7 +21,16 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_predict
-from sklearn.metrics import roc_curve, auc, mean_squared_error, make_scorer, precision_score, recall_score, f1_score
+from sklearn.metrics import (
+    roc_curve,
+    auc,
+    mean_squared_error,
+    make_scorer,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+)
 
 if os.path.basename(os.getcwd()) == "notebooks":
     os.chdir("..")
@@ -33,8 +43,8 @@ CV = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 def save_and_show(fig: Figure, filename: str):
     out_path = FIG_DIR / filename
     FigureCanvasAgg(fig)
-    fig.tight_layout()
-    fig.savefig(out_path, dpi=180)
+    fig.tight_layout(pad=1.4)
+    fig.savefig(out_path, dpi=180, bbox_inches="tight")
     try:
         display(Image(filename=str(out_path)))
     except Exception:
@@ -126,7 +136,7 @@ save_and_show(fig, "04_ml_regime_roc_and_pruning.png")
 # %%
 # 2. INTERPRETABLE 3-LEVEL DECISION TREE RULES (INFORMATION GAIN)
 feature_label_map = {
-    "hour": "Hour of Day (0–23)",
+    "hour": "Hour of Day (0-23)",
     "session_clip_count": "Clips per Session",
     "duration_sec": "Clip Duration (sec)",
     "is_weekend": "Weekend Session",
@@ -223,6 +233,8 @@ ax.fill_between(cf["month"], cf["actual_cum_views"], cf["counterfactual_cum_view
 tick_idx = list(range(0, len(cf), 4))
 ax.set_xticks(tick_idx)
 ax.set_xticklabels([cf["month"].iloc[i] for i in tick_idx], rotation=45, ha="right")
+ax.set_ylim(bottom=0)
+ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
 ax.set_ylabel("Cumulative Channel Views", fontweight="bold")
 ax.set_title("Counterfactual Simulation: Actual Channel Growth vs. Sustained Prime Cadence (Ridge Regression)", fontsize=12, fontweight="bold")
 ax.legend(loc="upper left")
@@ -231,8 +243,6 @@ save_and_show(fig, "06_counterfactual_channel_growth.png")
 
 # %%
 # 5. RANDOM FOREST DIAGNOSTICS: CONFUSION MATRIX & FEATURE IMPORTANCES
-from sklearn.metrics import confusion_matrix
-
 rf_label_map = {
     "hour": "Hour of Day (0-23)",
     "hour_sin": "Hour of Day (Sine)",
@@ -258,9 +268,9 @@ importances = (
 print("\n=== RANDOM FOREST FEATURE IMPORTANCES ===")
 print(importances.sort_values(ascending=False).round(4).to_string())
 
-fig = Figure(figsize=(13, 5))
+fig = Figure(figsize=(13.5, 5.2))
 FigureCanvasAgg(fig)
-ax1, ax2 = fig.subplots(1, 2)
+ax1, ax2 = fig.subplots(1, 2, gridspec_kw={"width_ratios": [1, 1.25]})
 
 # Left panel: Confusion Matrix
 ax1.imshow(cm, cmap="Blues")
@@ -271,7 +281,7 @@ ax1.set_xticklabels(labels, fontweight="bold")
 ax1.set_yticklabels(labels, fontweight="bold")
 ax1.set_xlabel("Predicted Label", fontweight="bold")
 ax1.set_ylabel("Actual Label", fontweight="bold")
-ax1.set_title("Random Forest Confusion Matrix (5-Fold CV)", fontsize=11.5, fontweight="bold")
+ax1.set_title("Random Forest Confusion Matrix (5-Fold CV)", fontsize=11.5, fontweight="bold", pad=10)
 
 for i in range(2):
     for j in range(2):
@@ -279,9 +289,13 @@ for i in range(2):
         ax1.text(j, i, f"{cm[i, j]:,}", ha="center", va="center", color=color, fontsize=13, fontweight="bold")
 
 # Right panel: Feature Importances
-ax2.barh(importances.index, importances.values, color="#2563eb", alpha=0.85)
+bars = ax2.barh(importances.index, importances.values, color="#2563eb", alpha=0.85)
+ax2.set_xlim(0, importances.max() * 1.18)
 ax2.set_xlabel("Relative Importance (Gini)", fontweight="bold")
-ax2.set_title("Top Behavioral Signals Separating Creator vs. Post-Creator Play", fontsize=11.5, fontweight="bold")
+ax2.set_title("Random Forest Feature Importances (Gini)", fontsize=11.5, fontweight="bold", pad=10)
 ax2.grid(True, axis="x", alpha=0.3)
+
+for bar, val in zip(bars, importances.values):
+    ax2.text(val + 0.005, bar.get_y() + bar.get_height() / 2, f"{val:.1%}", va="center", fontsize=9.5, fontweight="bold", color="#1e293b")
 
 save_and_show(fig, "07_rf_diagnostics.png")
