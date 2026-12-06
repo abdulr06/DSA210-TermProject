@@ -1,5 +1,5 @@
 # %% [markdown]
-# # DSA210 Term Project: Longitudinal Analysis of Gameplay Performance, Highlight Generation & Audience Feedback (2018–2026)
+# # DSA210 Term Project: Longitudinal Analysis of Gameplay Performance, Highlight Generation & Audience Feedback (2018-2026)
 
 # %%
 import os
@@ -10,6 +10,8 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.patches import Patch
+from matplotlib.ticker import StrMethodFormatter
 from scipy import stats
 from IPython.display import Image, display
 
@@ -19,15 +21,17 @@ if os.path.basename(os.getcwd()) == "notebooks":
 FIG_DIR = Path("figures")
 FIG_DIR.mkdir(exist_ok=True)
 
+
 def save_and_show(fig: Figure, filename: str):
     out_path = FIG_DIR / filename
     FigureCanvasAgg(fig)
-    fig.tight_layout()
-    fig.savefig(out_path, dpi=180)
+    fig.tight_layout(pad=1.2)
+    fig.savefig(out_path, dpi=180, bbox_inches="tight")
     try:
         display(Image(filename=str(out_path)))
     except Exception:
         pass
+
 
 def detect_single_changepoint(series: np.ndarray) -> tuple[int, float]:
     n = len(series)
@@ -41,6 +45,7 @@ def detect_single_changepoint(series: np.ndarray) -> tuple[int, float]:
             best_idx = k
     _, p_val = stats.mannwhitneyu(series[:best_idx], series[best_idx:], alternative="two-sided")
     return best_idx, p_val
+
 
 # %%
 # 1. Load all three datasets
@@ -79,8 +84,15 @@ ax1, ax2 = fig.subplots(2, 1, sharex=True)
 palette = {"Prime_Creator_Era": "#2563eb", "Channel_Decay_Era": "#f59e0b", "Post_Creator_Era": "#10b981"}
 colors = fn["era"].map(palette)
 ax1.bar(fn["season"], fn["matches"], color=colors, alpha=0.85)
+ax1.set_ylim(bottom=0)
 ax1.set_ylabel("Matches Played", fontweight="bold")
 ax1.set_title("32-Season Gameplay Volume & Win Efficiency Across Creator Lifecycle Regimes", fontsize=13, fontweight="bold")
+era_handles = [
+    Patch(facecolor="#2563eb", alpha=0.85, label="Prime Creator Era"),
+    Patch(facecolor="#f59e0b", alpha=0.85, label="Channel Decay Era"),
+    Patch(facecolor="#10b981", alpha=0.85, label="Post-Creator Era"),
+]
+ax1.legend(handles=era_handles, loc="upper right", ncol=3, frameon=True)
 ax1.grid(True, alpha=0.3)
 
 ax2.plot(fn["season"], fn["win_pct"], color="#1e293b", marker="o", linewidth=2, label="Seasonal Win %")
@@ -115,15 +127,21 @@ fig = Figure(figsize=(12, 5))
 ax1 = fig.subplots()
 ax1.fill_between(yt_monthly.index, yt_monthly["views"], color="#3b82f6", alpha=0.25)
 ax1.plot(yt_monthly.index, yt_monthly["views"], color="#2563eb", linewidth=2, label="Monthly Channel Views")
+ax1.set_ylim(bottom=0)
+ax1.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
 ax1.set_ylabel("Monthly Views", color="#1d4ed8", fontweight="bold")
 ax1.grid(True, alpha=0.3)
 
 ax2 = ax1.twinx()
 ax2.bar(yt_monthly.index, yt_monthly["uploads"], width=20, color="#ef4444", alpha=0.65, label="Videos Uploaded")
+ax2.set_ylim(bottom=0)
 ax2.set_ylabel("Videos Uploaded / Month", color="#b91c1c", fontweight="bold")
 ax1.axvline(bkp_date, color="#0f172a", linestyle="--", linewidth=1.8, label=f"Detected Cadence Break ({bkp_date.strftime('%Y-%m')})")
-ax1.legend(loc="upper left")
-ax1.set_title("YouTube Channel Trajectory: Monthly Uploads vs. Views (Nov 2019 – Nov 2023)", fontsize=13, fontweight="bold")
+
+h1, l1 = ax1.get_legend_handles_labels()
+h2, l2 = ax2.get_legend_handles_labels()
+ax1.legend(h1 + h2, l1 + l2, loc="upper left")
+ax1.set_title("YouTube Channel Trajectory: Monthly Uploads vs. Views (Nov 2019 - Nov 2023)", fontsize=13, fontweight="bold")
 save_and_show(fig, "02_youtube_burnout_timeline.png")
 
 # %%
@@ -135,6 +153,7 @@ def classify_video(title: str) -> str:
     if "revert" in t or "day " in t or "live" in t:
         return "Long-Form / League"
     return "Casual / Other"
+
 
 yt_videos["format"] = yt_videos["Video title"].apply(classify_video)
 print("=== HYPOTHESIS 3: FORMAT & CLIP SESSION PATTERNS ===")
@@ -149,7 +168,7 @@ ax = fig.subplots()
 ax.plot(hourly_pct.index, hourly_pct[False], color="#2563eb", marker="o", linewidth=2.2, label="Pre-Nov 2023 (Creator Era)")
 ax.plot(hourly_pct.index, hourly_pct[True], color="#ea580c", marker="o", linewidth=2.2, label="Post-Nov 2023 (Recreational)")
 ax.set_xticks(range(0, 24))
-ax.set_xlabel("Hour of Day (0–23)", fontweight="bold")
+ax.set_xlabel("Hour of Day (0-23)", fontweight="bold")
 ax.set_ylabel("Share of Saved Clips (%)", fontweight="bold")
 ax.set_title("Gaming Session Circadian Shift: Hourly Clip Distribution Before vs. After Quitting YouTube", fontsize=12, fontweight="bold")
 ax.legend(title="Period")
