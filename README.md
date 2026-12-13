@@ -23,7 +23,7 @@ The goal was to test three explanations for why I quit: getting worse at the gam
 - **Uploads dropped before views did ($p = 0.0001$):** Change-point detection pins the exact drop in upload consistency to **December 2020**. Monthly uploads from the previous month strongly correlate with the next month's views ($r = 0.739, p < 0.0001$), pointing to upload fatigue rather than sudden algorithmic drop-off.
 - **High-effort videos worked best, but I stopped making them:** Edited highlights and montages (`n = 24`) pulled the highest median views (`140.0`) and click-through rate (`9.36%`). Casual unedited uploads (`n = 95`) made up over three-quarters of my dated videos, yet earned 41% fewer median views (`83.0`).
 - **My play schedule changed completely after quitting:** Afternoon (`13:00-15:00`) and late-night (`22:00`) clip-grinding spikes disappeared after November 2023. Almost all play moved into a single evening window (`17:00-21:00`).
-- **A Random Forest classifier separates Creator vs. Post-Creator sessions with `0.969` ROC-AUC:** Across 9 clip and session features, session clip density, time of day, and clip file size lead the way in distinguishing the two eras with 90.1% accuracy in 5-fold cross-validation.
+- **Machine learning separates Creator vs. Post-Creator sessions (`0.969` clip-level AUC; `0.711` on unseen sessions):** Across 9 clip and session features, session clip density and time of day distinguish the two eras, and the unseen-session signal holds (`0.703` AUC) even after dropping file size.
 
 ---
 
@@ -104,6 +104,19 @@ Looking at the Random Forest confusion matrix and feature importances confirms s
 
 ![Random Forest Confusion Matrix and Feature Importances](figures/07_rf_diagnostics.png)
 
+### Robustness Checks: Unseen Sessions & File-Size Ablation
+Because clips recorded in the same gaming session share `session_clip_count` and similar timestamps, standard clip-level 5-fold CV can leak session identity across folds. To test true out-of-session generalization and check whether recording bitrate changes (`file_size_mb`) confounded the model, I re-ran evaluation using 5-fold `StratifiedGroupKFold` grouped by `session_id`:
+
+| Model | Clip-Level CV AUC | Unseen-Session CV AUC | Unseen-Session CV (No File Size) AUC | Unseen-Session F1 (No File Size) |
+| :--- | :---: | :---: | :---: | :---: |
+| Dummy Baseline | 0.500 | 0.500 | 0.500 | 0.000 |
+| Logistic Regression (Scaled) | 0.716 | 0.602 | 0.597 | 0.198 |
+| k-NN (`k=25`, Scaled) | 0.954 | 0.645 | 0.643 | 0.386 |
+| Decision Tree (Pruned, `max_depth=4`) | 0.900 | 0.671 | 0.662 | **0.483** |
+| **Random Forest (200 trees)** | **0.969** | **0.711** | **0.703** | 0.382 |
+
+Two useful takeaways stand out. First, grouping by session lowers Random Forest AUC from `0.969` to `0.711`, showing that standard clip-level splitting inflates accuracy by recognizing shared sessions, while still confirming a real behavioral shift on completely unseen sessions (`0.711` vs. `0.500` baseline). Second, dropping `file_size_mb` changes Random Forest AUC by less than `0.01` (`0.711` to `0.703`, with accuracy rising slightly from `0.745` to `0.753`), ruling out capture-bitrate drift as the main driver.
+
 ### Predicting Video Breakouts (`>= 100` Views, `N = 124` videos)
 I also tested whether pre-upload metadata alone (upload cadence, rolling 30-day upload count, title length, capitalization/exclamation marks, and video format) can predict whether an upload crosses 100 views:
 
@@ -145,8 +158,8 @@ I only started saving local clips consistently in 2023 (`2,295` clips saved in 2
 
 - **Single-person dataset:** Everything here comes from one creator's history. Specific cutoffs (like clips per session or evening play hours) describe my habits, not every gaming creator.
 - **Small sample sizes at the video and season level:** While the clip dataset is large (`N = 2,310`), seasonal telemetry (`N = 32`) and dated videos (`N = 124`) are small. I used non-parametric tests and 5-fold stratified cross-validation to avoid overfitting.
-- **Clip-level splitting and capture settings:** Standard 5-fold cross-validation splits clips rather than whole gaming sessions across folds, which can give tree and neighbor models a slight boost on shared session-level features. `file_size_mb` may also partly reflect changes in recording bitrate over time rather than gameplay changes alone.
 - **Static algorithm assumption in the counterfactual:** The Ridge Regression simulation assumes YouTube's recommendation behavior stayed roughly constant from 2021 to 2023 and does not account for shifts in Fortnite's broader popularity.
+-  **Session-level generalization gap:** Clip-level CV reaches `0.969` AUC because clips from the same session share session features; stricter session-grouped CV drops AUC to `0.711` (`0.703` without file size), which is the more realistic estimate for classifying brand-new gaming sessions.
 
 ---
 
