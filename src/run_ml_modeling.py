@@ -20,7 +20,7 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_predict
+from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold, cross_validate, cross_val_predict
 from sklearn.metrics import (
     roc_curve,
     auc,
@@ -38,6 +38,7 @@ if os.path.basename(os.getcwd()) == "notebooks":
 FIG_DIR = Path("figures")
 FIG_DIR.mkdir(exist_ok=True)
 CV = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+GROUP_CV = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
 
 
 def save_and_show(fig: Figure, filename: str):
@@ -61,7 +62,7 @@ def get_classifiers(k_neighbors: int = 15) -> dict:
     }
 
 
-def evaluate_models(X: pd.DataFrame, y: pd.Series, models: dict) -> pd.DataFrame:
+def evaluate_models(X: pd.DataFrame, y: pd.Series, models: dict, cv=CV, groups=None) -> pd.DataFrame:
     rows = []
     scoring = {
         "accuracy": "accuracy",
@@ -71,7 +72,7 @@ def evaluate_models(X: pd.DataFrame, y: pd.Series, models: dict) -> pd.DataFrame
         "roc_auc": "roc_auc",
     }
     for name, clf in models.items():
-        res = cross_validate(clf, X, y, cv=CV, scoring=scoring)
+        res = cross_validate(clf, X, y, cv=cv, groups=groups, scoring=scoring)
         rows.append({
             "Model": name,
             "Accuracy": res["test_accuracy"].mean(),
@@ -299,3 +300,16 @@ for bar, val in zip(bars, importances.values):
     ax2.text(val + 0.005, bar.get_y() + bar.get_height() / 2, f"{val:.1%}", va="center", fontsize=9.5, fontweight="bold", color="#1e293b")
 
 save_and_show(fig, "07_rf_diagnostics.png")
+
+# %%
+# 6. ROBUSTNESS CHECKS: SESSION-GROUPED CV & FILE-SIZE ABLATION
+session_groups = clips_ml["session_id"]
+
+group_results = evaluate_models(X_clip, y_clip, clip_models, cv=GROUP_CV, groups=session_groups)
+print("\n=== ROBUSTNESS CHECK A: SESSION-GROUPED 5-FOLD CV (UNSEEN SESSIONS) ===")
+print(group_results.to_string(index=False))
+
+X_clip_no_size = X_clip.drop(columns=["file_size_mb"], errors="ignore")
+ablation_results = evaluate_models(X_clip_no_size, y_clip, clip_models, cv=GROUP_CV, groups=session_groups)
+print("\n=== ROBUSTNESS CHECK B: SESSION-GROUPED CV WITHOUT FILE SIZE (BITRATE ABLATION) ===")
+print(ablation_results.to_string(index=False))
