@@ -86,7 +86,7 @@ def evaluate_models(X: pd.DataFrame, y: pd.Series, models: dict) -> pd.DataFrame
 # %%
 # 1. TASK A: CLIP-SESSION BEHAVIORAL REGIME CLASSIFICATION (N = 2,310)
 clips_ml = pd.read_csv("data/processed/ml_clip_session_features.csv")
-drop_clip_cols = [c for c in ["filename", "timestamp", "is_post_creator"] if c in clips_ml.columns]
+drop_clip_cols = [c for c in ["filename", "timestamp", "session_id", "is_post_creator"] if c in clips_ml.columns]
 X_clip = clips_ml.drop(columns=drop_clip_cols)
 y_clip = clips_ml["is_post_creator"]
 

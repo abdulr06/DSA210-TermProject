@@ -45,7 +45,7 @@ def build_clip_session_dataset() -> pd.DataFrame:
     df["is_post_creator"] = (df["timestamp"] >= pd.Timestamp("2023-11-02")).astype(int)
 
     candidate_cols = [
-        "filename", "timestamp", "hour", "hour_sin", "hour_cos",
+        "filename", "timestamp", "session_id", "hour", "hour_sin", "hour_cos",
         "day_of_week", "is_weekend", "duration_sec", "file_size_mb",
         "session_clip_count", "capped_gap_min", "is_post_creator"
     ]
