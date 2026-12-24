@@ -193,43 +193,57 @@ in_sample_rmse = np.sqrt(mean_squared_error(train_cf["views"], ridge_pipe.predic
 print(f"\n=== TASK C: COUNTERFACTUAL CHANNEL GROWTH (PRE-BREAK RIDGE REGRESSION) ===")
 print(f"Pre-Break Training Months (Nov 2019 - Dec 2020): {len(train_cf)} | In-Sample RMSE: {in_sample_rmse:.1f} views/mo")
 
-# Simulate unburned trajectory from Jan 2021 onward (8 uploads/mo, 30% edited highlights)
-sim_views = []
-prev_views = float(train_cf["views"].iloc[-1])
-prev_uploads = float(train_cf["uploads"].iloc[-1])
 
-for _, row in cf.iterrows():
-    if row["is_pre_break"] == 1:
-        sim_views.append(float(row["views"]))
-    else:
-        x_step = pd.DataFrame([{
-            "uploads": 8.0,
-            "highlight_share": 0.30,
-            "lag1_uploads": prev_uploads,
-            "lag1_views": prev_views,
-        }])
-        pred = max(0.0, float(ridge_pipe.predict(x_step)[0]))
-        sim_views.append(pred)
-        prev_views = pred
-        prev_uploads = 8.0
+def simulate_trajectory(df_cf: pd.DataFrame, model, uploads_mo: float, hl_share: float) -> np.ndarray:
+    sim = []
+    prev_views = float(train_cf["views"].iloc[-1])
+    prev_uploads = float(train_cf["uploads"].iloc[-1])
+    for _, row in df_cf.iterrows():
+        if row["is_pre_break"] == 1:
+            sim.append(float(row["views"]))
+        else:
+            x_step = pd.DataFrame([{
+                "uploads": uploads_mo,
+                "highlight_share": hl_share,
+                "lag1_uploads": prev_uploads,
+                "lag1_views": prev_views,
+            }])
+            pred = max(0.0, float(model.predict(x_step)[0]))
+            sim.append(pred)
+            prev_views = pred
+            prev_uploads = uploads_mo
+    return np.cumsum(sim)
 
-cf["counterfactual_views"] = sim_views
+
 cf["actual_cum_views"] = cf["views"].cumsum()
-cf["counterfactual_cum_views"] = cf["counterfactual_views"].cumsum()
+cf["cf_low_cum"] = simulate_trajectory(cf, ridge_pipe, uploads_mo=6.0, hl_share=0.20)
+cf["cf_base_cum"] = simulate_trajectory(cf, ridge_pipe, uploads_mo=8.0, hl_share=0.30)
+cf["cf_high_cum"] = simulate_trajectory(cf, ridge_pipe, uploads_mo=10.0, hl_share=0.35)
 
 actual_total = cf["actual_cum_views"].iloc[-1]
-cf_total = cf["counterfactual_cum_views"].iloc[-1]
-burnout_cost = cf_total - actual_total
-print(f"Actual Cumulative Views (Nov 2023):         {actual_total:,.0f}")
-print(f"Counterfactual Unburned Views (Nov 2023):   {cf_total:,.0f}")
-print(f"Estimated Burnout Opportunity Cost:         +{burnout_cost:,.0f} views (+{burnout_cost / actual_total:.1%})")
+low_total = cf["cf_low_cum"].iloc[-1]
+base_total = cf["cf_base_cum"].iloc[-1]
+high_total = cf["cf_high_cum"].iloc[-1]
 
-fig = Figure(figsize=(12, 5))
+print(f"Actual Cumulative Views (Nov 2023):                {actual_total:,.0f}")
+print(f"Conservative (6/mo, 20% highlights):               {low_total:,.0f} (+{low_total - actual_total:,.0f} / +{(low_total - actual_total) / actual_total:.1%})")
+print(f"Baseline Prime Cadence (8/mo, 30% highlights):     {base_total:,.0f} (+{base_total - actual_total:,.0f} / +{(base_total - actual_total) / actual_total:.1%})")
+print(f"Aggressive Cadence (10/mo, 35% highlights):        {high_total:,.0f} (+{high_total - actual_total:,.0f} / +{(high_total - actual_total) / actual_total:.1%})")
+
+fig = Figure(figsize=(12, 5.2))
 ax = fig.subplots()
 ax.plot(cf["month"], cf["actual_cum_views"], color="#2563eb", linewidth=2.5, label=f"Actual Cumulative Views ({actual_total:,.0f})")
-ax.plot(cf["month"], cf["counterfactual_cum_views"], color="#10b981", linestyle="--", linewidth=2.5, label=f"Counterfactual No-Burnout Trajectory ({cf_total:,.0f})")
+ax.plot(cf["month"], cf["cf_base_cum"], color="#10b981", linestyle="--", linewidth=2.5, label=f"Baseline Counterfactual: 8/mo ({base_total:,.0f})")
+ax.fill_between(
+    cf["month"],
+    cf["cf_low_cum"],
+    cf["cf_high_cum"],
+    where=(cf["month"] >= "2020-12"),
+    color="#10b981",
+    alpha=0.20,
+    label=f"Sensitivity Band: 6-10 uploads/mo ({low_total:,.0f} - {high_total:,.0f})",
+)
 ax.axvline("2020-12", color="#ef4444", linestyle=":", linewidth=1.8, label="Cadence Structural Break (2020-12)")
-ax.fill_between(cf["month"], cf["actual_cum_views"], cf["counterfactual_cum_views"], where=(cf["month"] >= "2020-12"), color="#10b981", alpha=0.15, label="Estimated Burnout Opportunity Cost")
 
 tick_idx = list(range(0, len(cf), 4))
 ax.set_xticks(tick_idx)
@@ -237,8 +251,8 @@ ax.set_xticklabels([cf["month"].iloc[i] for i in tick_idx], rotation=45, ha="rig
 ax.set_ylim(bottom=0)
 ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
 ax.set_ylabel("Cumulative Channel Views", fontweight="bold")
-ax.set_title("Counterfactual Simulation: Actual Channel Growth vs. Sustained Prime Cadence (Ridge Regression)", fontsize=12, fontweight="bold")
-ax.legend(loc="upper left")
+ax.set_title("Counterfactual Simulation: Actual Growth vs. Sustained Upload Cadence (Ridge Sensitivity Band)", fontsize=11.8, fontweight="bold")
+ax.legend(loc="upper left", fontsize=9)
 ax.grid(True, alpha=0.3)
 save_and_show(fig, "06_counterfactual_channel_growth.png")
 
