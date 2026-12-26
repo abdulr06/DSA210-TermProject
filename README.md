@@ -115,7 +115,7 @@ Because clips recorded in the same gaming session share `session_clip_count` and
 | Decision Tree (Pruned, `max_depth=4`) | 0.900 | 0.671 | 0.662 | **0.483** |
 | **Random Forest (200 trees)** | **0.969** | **0.711** | **0.703** | 0.382 |
 
-Two useful takeaways stand out. First, grouping by session lowers Random Forest AUC from `0.969` to `0.711`, showing that standard clip-level splitting inflates accuracy by recognizing shared sessions, while still confirming a real behavioral shift on completely unseen sessions (`0.711` vs. `0.500` baseline). Second, dropping `file_size_mb` changes Random Forest AUC by less than `0.01` (`0.711` to `0.703`, with accuracy rising slightly from `0.745` to `0.753`), ruling out capture-bitrate drift as the main driver.
+Two useful takeaways stand out. First, grouping by session lowers Random Forest AUC from `0.969` to `0.711`, showing that standard clip-level splitting inflates accuracy by recognizing shared sessions, while still confirming a real behavioral shift on completely unseen sessions (`0.711` vs. `0.500` baseline). Second, dropping `file_size_mb` changes Random Forest AUC by less than `0.01` (`0.711` to `0.703`, with accuracy rising slightly from `0.745` to `0.753`), ruling out capture-bitrate drift as the main driver. Error analysis (`src/error_analysis.py`) shows that the `590` unseen-session misclassifications (`25.5%` of clips) cluster heavily in the November 2023 transition month (`75.3%` error rate) and bursty post-creator months like March 2024 (`90.4%`), reflecting the `73.5%` Creator-era class majority rather than poor separation during active creator play.
 
 ### Predicting Video Breakouts (`>= 100` Views, `N = 124` videos)
 I also tested whether pre-upload metadata alone (upload cadence, rolling 30-day upload count, title length, capitalization/exclamation marks, and video format) can predict whether an upload crosses 100 views:
@@ -134,8 +134,9 @@ Every model beats the `52.4%` majority baseline by roughly `16-19` percentage po
 Using the 14 months before the December 2020 cadence break (`Nov 2019 - Dec 2020`), I fit a Ridge Regression model on monthly uploads, highlight share, and lagged views/uploads. I then simulated what the channel would have reached by November 2023 if I had kept up a steady Prime cadence (`8` uploads/month, `30%` edited highlights):
 
 - **Actual cumulative views (Nov 2023):** `16,761`
-- **Projected no-burnout views (Nov 2023):** `35,207`
-- **Estimated cost of burnout:** `+18,446` views (`+110.1%`)
+- **Conservative cadence (`6` uploads/mo, `20%` highlights):** `29,656` (`+12,895` / `+76.9%`)
+- **Baseline Prime cadence (`8` uploads/mo, `30%` highlights):** `35,207` (`+18,446` / `+110.1%`)
+- **Aggressive cadence (`10` uploads/mo, `35%` highlights):** `40,795` (`+24,034` / `+143.4%`)
 
 ![Counterfactual Channel Growth](figures/06_counterfactual_channel_growth.png)
 
@@ -183,4 +184,11 @@ python src/run_full_analysis.py
 
 # 5. Run Phase 2 ML models, diagnostics, and counterfactuals (figures 04-07)
 python src/run_ml_modeling.py
+
+# 6. Run unseen-session error analysis and export web showcase payload
+python src/error_analysis.py
+python src/export_showcase_data.py
+
+# 7. Verify dataset schemas and integrity constraints
+python -m unittest discover -s tests -v
 ```
