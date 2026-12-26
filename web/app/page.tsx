@@ -1,5 +1,6 @@
 import showcaseData from "../data/showcase_data.json";
 import HeroKpis from "../components/HeroKpis";
+import BurnoutSimulator from "../components/BurnoutSimulator";
 
 export default function Home() {
   return (
@@ -38,12 +39,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          id="simulator"
-          className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500"
-        >
-          Interactive Ridge Burnout Simulator, 32-Season Explorer, and ML Diagnostics coming in the
-          next commits.
+        <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <BurnoutSimulator
+            monthly={showcaseData.monthly_youtube}
+            ridge={showcaseData.ridge_model}
+          />
         </section>
       </main>
 
