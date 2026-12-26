@@ -1,0 +1,880 @@
+{
+  "kpis": {
+    "total_clips": 2769,
+    "playable_clips": 2310,
+    "total_seasons": 32,
+    "total_matches": 8039,
+    "total_hours": 1117.1,
+    "total_views": 16761,
+    "prime_win_pct": 8.04,
+    "post_win_pct": 13.23,
+    "cadence_break_month": "2020-12"
+  },
+  "ridge_model": {
+    "features": [
+      "uploads",
+      "highlight_share",
+      "lag1_uploads",
+      "lag1_views"
+    ],
+    "scaler_mean": [
+      5.928571,
+      0.30528,
+      5.928571,
+      566.285714
+    ],
+    "scaler_scale": [
+      5.957759,
+      0.349541,
+      5.957759,
+      513.078444
+    ],
+    "coef": [
+      404.630378,
+      -6.181878,
+      6.50002,
+      74.686017
+    ],
+    "intercept": 596.285714
+  },
+  "seasons": [
+    {
+      "season": "Ch.2 Season 2",
+      "era": "Prime_Creator_Era",
+      "matches": 619,
+      "win_pct": 7.6,
+      "top_tier_rate_pct": 18.42,
+      "hours_played": 85.98
+    },
+    {
+      "season": "Ch.2 Season 3",
+      "era": "Prime_Creator_Era",
+      "matches": 691,
+      "win_pct": 7.1,
+      "top_tier_rate_pct": 18.67,
+      "hours_played": 91.47
+    },
+    {
+      "season": "Ch.2 Season 4",
+      "era": "Prime_Creator_Era",
+      "matches": 634,
+      "win_pct": 10.4,
+      "top_tier_rate_pct": 27.29,
+      "hours_played": 88.42
+    },
+    {
+      "season": "Ch.2 Season 5",
+      "era": "Prime_Creator_Era",
+      "matches": 361,
+      "win_pct": 11.6,
+      "top_tier_rate_pct": 24.38,
+      "hours_played": 50.3
+    },
+    {
+      "season": "Ch.2 Season 6",
+      "era": "Prime_Creator_Era",
+      "matches": 197,
+      "win_pct": 9.6,
+      "top_tier_rate_pct": 24.37,
+      "hours_played": 28.12
+    },
+    {
+      "season": "Ch.2 Season 7",
+      "era": "Prime_Creator_Era",
+      "matches": 315,
+      "win_pct": 3.5,
+      "top_tier_rate_pct": 17.46,
+      "hours_played": 44.87
+    },
+    {
+      "season": "Ch.2 Season 8",
+      "era": "Prime_Creator_Era",
+      "matches": 629,
+      "win_pct": 6.5,
+      "top_tier_rate_pct": 24.17,
+      "hours_played": 101.45
+    },
+    {
+      "season": "Ch.3 Season 1",
+      "era": "Channel_Decay_Era",
+      "matches": 491,
+      "win_pct": 9.4,
+      "top_tier_rate_pct": 24.64,
+      "hours_played": 84.18
+    },
+    {
+      "season": "Ch.3 Season 2",
+      "era": "Channel_Decay_Era",
+      "matches": 174,
+      "win_pct": 9.8,
+      "top_tier_rate_pct": 27.59,
+      "hours_played": 24.62
+    },
+    {
+      "season": "Ch.3 Season 3",
+      "era": "Channel_Decay_Era",
+      "matches": 732,
+      "win_pct": 8.7,
+      "top_tier_rate_pct": 25.68,
+      "hours_played": 105.12
+    },
+    {
+      "season": "Ch.3 Season 4",
+      "era": "Channel_Decay_Era",
+      "matches": 194,
+      "win_pct": 11.3,
+      "top_tier_rate_pct": 22.68,
+      "hours_played": 26.43
+    },
+    {
+      "season": "Ch.4 Season 1",
+      "era": "Channel_Decay_Era",
+      "matches": 83,
+      "win_pct": 6.0,
+      "top_tier_rate_pct": 27.71,
+      "hours_played": 12.67
+    },
+    {
+      "season": "Ch.4 Season 2",
+      "era": "Channel_Decay_Era",
+      "matches": 108,
+      "win_pct": 10.2,
+      "top_tier_rate_pct": 32.41,
+      "hours_played": 19.6
+    },
+    {
+      "season": "Ch.4 Season 3",
+      "era": "Channel_Decay_Era",
+      "matches": 409,
+      "win_pct": 9.8,
+      "top_tier_rate_pct": 20.05,
+      "hours_played": 59.45
+    },
+    {
+      "season": "Ch.4 Season 4",
+      "era": "Channel_Decay_Era",
+      "matches": 32,
+      "win_pct": 12.5,
+      "top_tier_rate_pct": 18.75,
+      "hours_played": 3.78
+    },
+    {
+      "season": "Ch.4 Season OG",
+      "era": "Post_Creator_Era",
+      "matches": 137,
+      "win_pct": 8.0,
+      "top_tier_rate_pct": 27.74,
+      "hours_played": 21.87
+    },
+    {
+      "season": "Ch.5 Season 1",
+      "era": "Post_Creator_Era",
+      "matches": 68,
+      "win_pct": 13.2,
+      "top_tier_rate_pct": 22.06,
+      "hours_played": 10.78
+    },
+    {
+      "season": "Ch.5 Season 2",
+      "era": "Post_Creator_Era",
+      "matches": 143,
+      "win_pct": 17.5,
+      "top_tier_rate_pct": 31.47,
+      "hours_played": 24.72
+    },
+    {
+      "season": "Ch.5 Season 3",
+      "era": "Post_Creator_Era",
+      "matches": 369,
+      "win_pct": 16.0,
+      "top_tier_rate_pct": 31.44,
+      "hours_played": 48.65
+    },
+    {
+      "season": "Ch.5 Season 4",
+      "era": "Post_Creator_Era",
+      "matches": 525,
+      "win_pct": 12.4,
+      "top_tier_rate_pct": 29.33,
+      "hours_played": 59.8
+    },
+    {
+      "season": "Ch.5 Season 5",
+      "era": "Post_Creator_Era",
+      "matches": 132,
+      "win_pct": 15.2,
+      "top_tier_rate_pct": 27.27,
+      "hours_played": 17.2
+    },
+    {
+      "season": "Ch.6 Season 1",
+      "era": "Post_Creator_Era",
+      "matches": 277,
+      "win_pct": 10.8,
+      "top_tier_rate_pct": 25.27,
+      "hours_played": 24.78
+    },
+    {
+      "season": "Ch.6 Season 2",
+      "era": "Post_Creator_Era",
+      "matches": 131,
+      "win_pct": 15.3,
+      "top_tier_rate_pct": 30.53,
+      "hours_played": 9.5
+    },
+    {
+      "season": "Ch.6 Season MS1",
+      "era": "Post_Creator_Era",
+      "matches": 82,
+      "win_pct": 9.8,
+      "top_tier_rate_pct": 26.83,
+      "hours_played": 4.38
+    },
+    {
+      "season": "Ch.6 Season 3",
+      "era": "Post_Creator_Era",
+      "matches": 55,
+      "win_pct": 32.7,
+      "top_tier_rate_pct": 47.27,
+      "hours_played": 10.77
+    },
+    {
+      "season": "Ch.6 Season 4",
+      "era": "Post_Creator_Era",
+      "matches": 99,
+      "win_pct": 17.2,
+      "top_tier_rate_pct": 38.38,
+      "hours_played": 11.85
+    },
+    {
+      "season": "Ch.6 Season MS2",
+      "era": "Post_Creator_Era",
+      "matches": 20,
+      "win_pct": 5.0,
+      "top_tier_rate_pct": 30.0,
+      "hours_played": 1.87
+    },
+    {
+      "season": "Ch.7 Season 1",
+      "era": "Post_Creator_Era",
+      "matches": 143,
+      "win_pct": 15.4,
+      "top_tier_rate_pct": 32.17,
+      "hours_played": 19.27
+    },
+    {
+      "season": "Ch.7 Season 2",
+      "era": "Post_Creator_Era",
+      "matches": 65,
+      "win_pct": 10.8,
+      "top_tier_rate_pct": 23.08,
+      "hours_played": 7.32
+    },
+    {
+      "season": "Ch.7 Season 3",
+      "era": "Post_Creator_Era",
+      "matches": 29,
+      "win_pct": 13.8,
+      "top_tier_rate_pct": 41.38,
+      "hours_played": 4.3
+    },
+    {
+      "season": "Ch.7 Season 4",
+      "era": "Post_Creator_Era",
+      "matches": 27,
+      "win_pct": 7.4,
+      "top_tier_rate_pct": 37.04,
+      "hours_played": 4.53
+    },
+    {
+      "season": "Ch.7 Season 5",
+      "era": "Post_Creator_Era",
+      "matches": 68,
+      "win_pct": 4.4,
+      "top_tier_rate_pct": 29.41,
+      "hours_played": 9.03
+    }
+  ],
+  "monthly_youtube": [
+    {
+      "month": "2019-11",
+      "views": 114,
+      "uploads": 1,
+      "highlights": 1,
+      "highlight_share": 1.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2019-12",
+      "views": 177,
+      "uploads": 2,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-01",
+      "views": 177,
+      "uploads": 2,
+      "highlights": 1,
+      "highlight_share": 0.5,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-02",
+      "views": 87,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-03",
+      "views": 134,
+      "uploads": 1,
+      "highlights": 1,
+      "highlight_share": 1.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-04",
+      "views": 420,
+      "uploads": 4,
+      "highlights": 2,
+      "highlight_share": 0.5,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-05",
+      "views": 544,
+      "uploads": 6,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-06",
+      "views": 651,
+      "uploads": 4,
+      "highlights": 1,
+      "highlight_share": 0.25,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-07",
+      "views": 920,
+      "uploads": 10,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-08",
+      "views": 529,
+      "uploads": 6,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-09",
+      "views": 1036,
+      "uploads": 10,
+      "highlights": 6,
+      "highlight_share": 0.6,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-10",
+      "views": 1954,
+      "uploads": 23,
+      "highlights": 4,
+      "highlight_share": 0.1739,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-11",
+      "views": 1071,
+      "uploads": 12,
+      "highlights": 3,
+      "highlight_share": 0.25,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2020-12",
+      "views": 534,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 1
+    },
+    {
+      "month": "2021-01",
+      "views": 1471,
+      "uploads": 4,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-02",
+      "views": 424,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-03",
+      "views": 415,
+      "uploads": 2,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-04",
+      "views": 689,
+      "uploads": 2,
+      "highlights": 1,
+      "highlight_share": 0.5,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-05",
+      "views": 280,
+      "uploads": 1,
+      "highlights": 1,
+      "highlight_share": 1.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-06",
+      "views": 621,
+      "uploads": 4,
+      "highlights": 1,
+      "highlight_share": 0.25,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-07",
+      "views": 241,
+      "uploads": 1,
+      "highlights": 1,
+      "highlight_share": 1.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-08",
+      "views": 285,
+      "uploads": 2,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-09",
+      "views": 378,
+      "uploads": 5,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-10",
+      "views": 358,
+      "uploads": 2,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-11",
+      "views": 1121,
+      "uploads": 5,
+      "highlights": 1,
+      "highlight_share": 0.2,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2021-12",
+      "views": 310,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-01",
+      "views": 68,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-02",
+      "views": 6,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-03",
+      "views": 1,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-04",
+      "views": 0,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-05",
+      "views": 43,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-06",
+      "views": 563,
+      "uploads": 5,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-07",
+      "views": 328,
+      "uploads": 3,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-08",
+      "views": 105,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-09",
+      "views": 10,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-10",
+      "views": 20,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-11",
+      "views": 6,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2022-12",
+      "views": 47,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-01",
+      "views": 176,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-02",
+      "views": 48,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-03",
+      "views": 36,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-04",
+      "views": 47,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-05",
+      "views": 18,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-06",
+      "views": 6,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-07",
+      "views": 122,
+      "uploads": 1,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-08",
+      "views": 56,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-09",
+      "views": 69,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-10",
+      "views": 45,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    },
+    {
+      "month": "2023-11",
+      "views": 0,
+      "uploads": 0,
+      "highlights": 0,
+      "highlight_share": 0.0,
+      "is_pre_break": 0
+    }
+  ],
+  "circadian": [
+    {
+      "hour": 0,
+      "creator_pct": 1.83,
+      "post_creator_pct": 1.63
+    },
+    {
+      "hour": 1,
+      "creator_pct": 0.12,
+      "post_creator_pct": 1.14
+    },
+    {
+      "hour": 2,
+      "creator_pct": 0.0,
+      "post_creator_pct": 0.65
+    },
+    {
+      "hour": 3,
+      "creator_pct": 0.0,
+      "post_creator_pct": 0.0
+    },
+    {
+      "hour": 4,
+      "creator_pct": 0.0,
+      "post_creator_pct": 0.0
+    },
+    {
+      "hour": 5,
+      "creator_pct": 0.0,
+      "post_creator_pct": 0.0
+    },
+    {
+      "hour": 6,
+      "creator_pct": 0.0,
+      "post_creator_pct": 0.49
+    },
+    {
+      "hour": 7,
+      "creator_pct": 0.06,
+      "post_creator_pct": 3.27
+    },
+    {
+      "hour": 8,
+      "creator_pct": 0.94,
+      "post_creator_pct": 0.33
+    },
+    {
+      "hour": 9,
+      "creator_pct": 0.47,
+      "post_creator_pct": 2.12
+    },
+    {
+      "hour": 10,
+      "creator_pct": 0.29,
+      "post_creator_pct": 2.29
+    },
+    {
+      "hour": 11,
+      "creator_pct": 3.06,
+      "post_creator_pct": 4.74
+    },
+    {
+      "hour": 12,
+      "creator_pct": 4.0,
+      "post_creator_pct": 5.56
+    },
+    {
+      "hour": 13,
+      "creator_pct": 14.43,
+      "post_creator_pct": 5.72
+    },
+    {
+      "hour": 14,
+      "creator_pct": 11.19,
+      "post_creator_pct": 3.76
+    },
+    {
+      "hour": 15,
+      "creator_pct": 12.72,
+      "post_creator_pct": 3.43
+    },
+    {
+      "hour": 16,
+      "creator_pct": 6.12,
+      "post_creator_pct": 4.58
+    },
+    {
+      "hour": 17,
+      "creator_pct": 1.94,
+      "post_creator_pct": 8.82
+    },
+    {
+      "hour": 18,
+      "creator_pct": 3.18,
+      "post_creator_pct": 9.97
+    },
+    {
+      "hour": 19,
+      "creator_pct": 4.12,
+      "post_creator_pct": 10.46
+    },
+    {
+      "hour": 20,
+      "creator_pct": 7.18,
+      "post_creator_pct": 15.85
+    },
+    {
+      "hour": 21,
+      "creator_pct": 7.54,
+      "post_creator_pct": 10.95
+    },
+    {
+      "hour": 22,
+      "creator_pct": 15.67,
+      "post_creator_pct": 3.43
+    },
+    {
+      "hour": 23,
+      "creator_pct": 5.12,
+      "post_creator_pct": 0.82
+    }
+  ],
+  "ml_benchmarks": {
+    "clip_sessions": [
+      {
+        "model": "Dummy Baseline",
+        "clip_auc": 0.5,
+        "group_auc": 0.5,
+        "no_size_auc": 0.5
+      },
+      {
+        "model": "Logistic Regression",
+        "clip_auc": 0.716,
+        "group_auc": 0.602,
+        "no_size_auc": 0.597
+      },
+      {
+        "model": "k-NN (k=25)",
+        "clip_auc": 0.954,
+        "group_auc": 0.645,
+        "no_size_auc": 0.643
+      },
+      {
+        "model": "Decision Tree (Pruned)",
+        "clip_auc": 0.9,
+        "group_auc": 0.671,
+        "no_size_auc": 0.662
+      },
+      {
+        "model": "Random Forest",
+        "clip_auc": 0.969,
+        "group_auc": 0.711,
+        "no_size_auc": 0.703
+      }
+    ],
+    "youtube_breakout": [
+      {
+        "model": "Dummy Baseline",
+        "accuracy": 0.524,
+        "f1": 0.0,
+        "auc": 0.5
+      },
+      {
+        "model": "Logistic Regression",
+        "accuracy": 0.695,
+        "f1": 0.645,
+        "auc": 0.753
+      },
+      {
+        "model": "k-NN (k=7)",
+        "accuracy": 0.71,
+        "f1": 0.662,
+        "auc": 0.802
+      },
+      {
+        "model": "Decision Tree (Pruned)",
+        "accuracy": 0.702,
+        "f1": 0.667,
+        "auc": 0.776
+      },
+      {
+        "model": "Random Forest",
+        "accuracy": 0.687,
+        "f1": 0.657,
+        "auc": 0.765
+      }
+    ]
+  }
+}
