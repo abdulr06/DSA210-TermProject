@@ -1,6 +1,7 @@
 import showcaseData from "../data/showcase_data.json";
 import HeroKpis from "../components/HeroKpis";
 import BurnoutSimulator from "../components/BurnoutSimulator";
+import EraAndCircadian from "../components/EraAndCircadian";
 
 export default function Home() {
   return (
@@ -39,12 +40,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5">
-          <BurnoutSimulator
-            monthly={showcaseData.monthly_youtube}
-            ridge={showcaseData.ridge_model}
-          />
-        </section>
+        <BurnoutSimulator
+          monthly={showcaseData.monthly_youtube}
+          ridge={showcaseData.ridge_model}
+        />
+
+        <EraAndCircadian
+          seasons={showcaseData.seasons}
+          circadian={showcaseData.circadian}
+        />
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
