@@ -2,6 +2,7 @@ import showcaseData from "../data/showcase_data.json";
 import HeroKpis from "../components/HeroKpis";
 import BurnoutSimulator from "../components/BurnoutSimulator";
 import EraAndCircadian from "../components/EraAndCircadian";
+import BurnoutTimeline from "../components/BurnoutTimeline";
 
 export default function Home() {
   return (
@@ -48,7 +49,9 @@ export default function Home() {
         <EraAndCircadian
           seasons={showcaseData.seasons}
           circadian={showcaseData.circadian}
-        />
+        >
+          <BurnoutTimeline monthly={showcaseData.monthly_youtube} />
+        </EraAndCircadian>
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 interface SeasonPoint {
   season: string;
@@ -20,6 +20,7 @@ interface CircadianPoint {
 interface Props {
   seasons: SeasonPoint[];
   circadian: CircadianPoint[];
+  children?: ReactNode;
 }
 
 type MetricKey = "win_pct" | "matches" | "top_tier_rate_pct" | "hours_played";
@@ -53,7 +54,7 @@ function shortSeason(label: string): string {
   return label.replace("Ch.", "C").replace(" Season ", "S");
 }
 
-export default function EraAndCircadian({ seasons, circadian }: Props) {
+export default function EraAndCircadian({ seasons, circadian, children }: Props) {
   const [metric, setMetric] = useState<MetricKey>("win_pct");
   const [activeEra, setActiveEra] = useState<string>("ALL");
   const [hoverSeasonIdx, setHoverSeasonIdx] = useState<number | null>(null);
@@ -78,14 +79,15 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
     };
   }, [seasons, metric]);
 
-  // Season SVG geometry
+  // Season SVG geometry (ceilings divisible by 4 for crisp integer ticks)
   const sW = 860;
   const sH = 290;
   const sPad = { top: 20, right: 20, bottom: 52, left: 54 };
   const sPlotW = sW - sPad.left - sPad.right;
   const sPlotH = sH - sPad.top - sPad.bottom;
   const maxVal = Math.max(...seasons.map((s) => s[metric]), 1);
-  const yCeiling = metric === "matches" ? Math.ceil(maxVal / 100) * 100 : Math.ceil(maxVal / 5) * 5;
+  const yCeiling =
+    metric === "matches" ? Math.ceil(maxVal / 200) * 200 : Math.ceil(maxVal / 20) * 20;
   const barStep = sPlotW / seasons.length;
   const barW = Math.max(8, barStep * 0.72);
   const sY = (v: number) => sPad.top + sPlotH - (v / yCeiling) * sPlotH;
@@ -99,9 +101,9 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
   const cPad = { top: 18, right: 20, bottom: 38, left: 48 };
   const cPlotW = cW - cPad.left - cPad.right;
   const cPlotH = cH - cPad.top - cPad.bottom;
-  const cMax = Math.ceil(
-    Math.max(...circadian.flatMap((d) => [d.creator_pct, d.post_creator_pct]), 12) / 5
-  ) * 5;
+  const cMax =
+    Math.ceil(Math.max(...circadian.flatMap((d) => [d.creator_pct, d.post_creator_pct]), 12) / 5) *
+    5;
   const cX = (h: number) => cPad.left + (h / 23) * cPlotW;
   const cY = (v: number) => cPad.top + cPlotH - (v / cMax) * cPlotH;
 
@@ -109,7 +111,10 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
     .map((d, i) => `${i === 0 ? "M" : "L"} ${cX(d.hour).toFixed(1)} ${cY(d.creator_pct).toFixed(1)}`)
     .join(" ");
   const postLine = circadian
-    .map((d, i) => `${i === 0 ? "M" : "L"} ${cX(d.hour).toFixed(1)} ${cY(d.post_creator_pct).toFixed(1)}`)
+    .map(
+      (d, i) =>
+        `${i === 0 ? "M" : "L"} ${cX(d.hour).toFixed(1)} ${cY(d.post_creator_pct).toFixed(1)}`
+    )
     .join(" ");
 
   const hoveredCircadian = hoverHour !== null ? circadian[hoverHour] : null;
@@ -132,13 +137,13 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 lg:shrink-0">
             {METRICS.map((m) => (
               <button
                 key={m.key}
                 type="button"
                 onClick={() => setMetric(m.key)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                   metric === m.key
                     ? "border-slate-900 bg-slate-900 text-white"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -229,7 +234,7 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
               <g key={tick}>
                 <line x1={sPad.left} y1={y} x2={sW - sPad.right} y2={y} stroke="#e2e8f0" strokeWidth={1} />
                 <text x={sPad.left - 8} y={y + 4} textAnchor="end" fontSize={10.5} fill="#64748b">
-                  {tick.toFixed(metric === "matches" ? 0 : 0)}
+                  {Math.round(tick)}
                   {currentMetric.unit}
                 </text>
               </g>
@@ -302,7 +307,10 @@ export default function EraAndCircadian({ seasons, circadian }: Props) {
         </svg>
       </section>
 
-      {/* 2. Hourly Circadian Shift Explorer */}
+      {/* Slotted Hypothesis 2 (BurnoutTimeline) */}
+      {children}
+
+      {/* 3. Hourly Circadian Shift Explorer */}
       <section id="circadian" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
