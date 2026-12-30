@@ -7,25 +7,38 @@ import AnalyticsLabAndGallery from "../components/AnalyticsLabAndGallery";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen text-zinc-100">
+      <nav className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#07090e]/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 text-xs font-medium">
-          <span className="font-bold tracking-tight text-slate-900">
-            DSA210 • Gaming Creator Autopsy
-          </span>
-          <div className="hidden items-center gap-5 text-slate-600 sm:flex">
-            <a href="#simulator" className="hover:text-blue-600">Simulator</a>
-            <a href="#eras" className="hover:text-blue-600">H1: Eras</a>
-            <a href="#burnout" className="hover:text-blue-600">H2: Burnout</a>
-            <a href="#circadian" className="hover:text-blue-600">H3: Routine</a>
-            <a href="#lab" className="hover:text-blue-600">ML & Causal Lab</a>
-            <a href="#gallery" className="hover:text-blue-600">10 Figures</a>
+          <a href="#" className="font-semibold tracking-tight text-white">
+            DSA210 <span className="text-zinc-500">•</span>{" "}
+            <span className="text-zinc-300">Creator Burnout Study</span>
+          </a>
+          <div className="hidden items-center gap-6 text-zinc-400 sm:flex">
+            <a href="#simulator" className="transition hover:text-white">
+              Simulator
+            </a>
+            <a href="#eras" className="transition hover:text-white">
+              H1: Eras
+            </a>
+            <a href="#burnout" className="transition hover:text-white">
+              H2: Burnout
+            </a>
+            <a href="#circadian" className="transition hover:text-white">
+              H3: Routine
+            </a>
+            <a href="#lab" className="transition hover:text-white">
+              ML & Causal Lab
+            </a>
+            <a href="#gallery" className="transition hover:text-white">
+              10 Figures
+            </a>
           </div>
           <a
             href="https://github.com/abdulr06/DSA210-TermProject"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-white transition hover:bg-slate-700"
+            className="rounded-lg bg-zinc-100 px-3 py-1.5 font-medium text-zinc-950 transition hover:bg-white"
           >
             GitHub
           </a>
@@ -36,32 +49,43 @@ export default function Home() {
 
       <main className="mx-auto max-w-6xl space-y-10 px-6 py-12">
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-              1. Creator Burden Confirmed
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Win rate jumped from <strong>8.04%</strong> during Prime YouTube to{" "}
-              <strong>13.23%</strong> after quitting (Mann-Whitney U, p = 0.0222), independent of
-              match volume.
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                1. Creator Burden Confirmed
+              </p>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Win rate jumped from <span className="font-medium text-zinc-100">8.04%</span> during
+              Prime YouTube to <span className="font-medium text-zinc-100">13.23%</span> after
+              quitting (Mann-Whitney U, p = 0.0222), independent of match volume.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-rose-700">
-              2. Uploads Broke First
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Upload cadence structurally broke in <strong>December 2020</strong> (p = 0.0001),
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-400">
+                2. Uploads Broke First
+              </p>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Upload cadence structurally broke in{" "}
+              <span className="font-medium text-zinc-100">December 2020</span> (p = 0.0001),
               dragging views down via a strong lag-1 relationship (r = 0.739).
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
-              3. Routine Rewired
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">
+                3. Routine Rewired
+              </p>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
               Afternoon and late-night clip-grinding spikes vanished after Nov 2023, collapsing
-              play into a single <strong>17:00–21:00</strong> recreational evening window.
+              play into a single <span className="font-medium text-zinc-100">17:00–21:00</span>{" "}
+              evening window.
             </p>
           </div>
         </section>
@@ -81,7 +105,7 @@ export default function Home() {
         <AnalyticsLabAndGallery mlBenchmarks={showcaseData.ml_benchmarks} />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+      <footer className="mt-6 border-t border-white/[0.08] py-8 text-center text-xs text-zinc-500">
         Abdul Rehman Muhammad (36077) • DSA210 Fall 2026 • Built from personal gameplay & analytics logs
       </footer>
     </div>

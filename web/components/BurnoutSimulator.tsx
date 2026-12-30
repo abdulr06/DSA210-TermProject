@@ -26,7 +26,7 @@ interface BurnoutSimulatorProps {
 
 const PRESETS = [
   { label: "Conservative", uploads: 6, highlightPct: 20 },
-  { label: "Baseline Prime", uploads: 8, highlightPct: 30 },
+  { label: "Baseline", uploads: 8, highlightPct: 30 },
   { label: "Aggressive", uploads: 10, highlightPct: 35 },
 ];
 
@@ -44,7 +44,6 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
     let simCum = 0;
 
     return monthly.map((row) => {
-      // eslint-disable-next-line react-hooks/immutability
       actualCum += row.views;
       let simMonthly = row.views;
 
@@ -76,10 +75,9 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
   const diffViews = simTotal - actualTotal;
   const diffPct = actualTotal > 0 ? (diffViews / actualTotal) * 100 : 0;
 
-  // SVG chart dimensions
   const width = 820;
   const height = 310;
-  const pad = { top: 20, right: 24, bottom: 44, left: 64 };
+  const pad = { top: 20, right: 24, bottom: 44, left: 60 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
@@ -101,7 +99,9 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
 
   const bandStart = Math.max(0, breakIdx);
   const areaPoints = [
-    ...series.slice(bandStart).map((d, idx) => `${xPos(bandStart + idx).toFixed(1)},${yPos(d.simCum).toFixed(1)}`),
+    ...series
+      .slice(bandStart)
+      .map((d, idx) => `${xPos(bandStart + idx).toFixed(1)},${yPos(d.simCum).toFixed(1)}`),
     ...series
       .slice(bandStart)
       .reverse()
@@ -116,22 +116,25 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
   const activePoint = hoverIdx !== null ? series[hoverIdx] : lastPoint;
 
   return (
-    <section id="simulator" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section
+      id="simulator"
+      className="scroll-mt-20 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 sm:p-8"
+    >
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
             Interactive Counterfactual Model
           </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
             What If the Channel Never Burned Out?
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            Adjust post-2020 monthly upload frequency and edited highlight share below. The browser
-            runs the exact pre-break Ridge Regression trained on Nov 2019 – Dec 2020.
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            Adjust post-2020 monthly upload frequency and edited highlight share. The browser runs
+            the pre-break Ridge Regression trained on Nov 2019 – Dec 2020.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex w-fit flex-wrap gap-1 rounded-xl border border-white/[0.08] bg-black/30 p-1 lg:shrink-0">
           {PRESETS.map((p) => {
             const isActive = uploadsPerMonth === p.uploads && highlightPct === p.highlightPct;
             return (
@@ -142,10 +145,10 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                   setUploadsPerMonth(p.uploads);
                   setHighlightPct(p.highlightPct);
                 }}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   isActive
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    ? "bg-zinc-100 text-zinc-950"
+                    : "text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200"
                 }`}
               >
                 {p.label} ({p.uploads}/mo)
@@ -155,79 +158,80 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
         </div>
       </div>
 
-      {/* Controls & Live Readout */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-4">
-          <div>
-            <div className="flex items-center justify-between text-sm">
-              <label htmlFor="uploads-slider" className="font-medium text-slate-700">
-                Sustained Uploads / Month
-              </label>
-              <span className="rounded bg-blue-100 px-2 py-0.5 font-mono text-xs font-bold text-blue-800">
-                {uploadsPerMonth} / mo
-              </span>
+      <div className="mt-7 grid gap-5 lg:grid-cols-12">
+        <div className="flex flex-col justify-between gap-6 rounded-xl border border-white/[0.07] bg-black/25 p-5 lg:col-span-4">
+          <div className="space-y-6">
+            <div>
+              <div className="flex items-center justify-between text-sm">
+                <label htmlFor="uploads-slider" className="text-zinc-300">
+                  Sustained Uploads / Month
+                </label>
+                <span className="rounded-md bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-blue-300 ring-1 ring-blue-400/20">
+                  {uploadsPerMonth} / mo
+                </span>
+              </div>
+              <input
+                id="uploads-slider"
+                type="range"
+                min={1}
+                max={14}
+                step={1}
+                value={uploadsPerMonth}
+                onChange={(e) => setUploadsPerMonth(Number(e.target.value))}
+                className="dark-slider slider-blue mt-3 w-full"
+              />
+              <div className="mt-2 flex justify-between text-[11px] text-zinc-500">
+                <span>1 / mo</span>
+                <span>Prime avg (8)</span>
+                <span>14 / mo</span>
+              </div>
             </div>
-            <input
-              id="uploads-slider"
-              type="range"
-              min={1}
-              max={14}
-              step={1}
-              value={uploadsPerMonth}
-              onChange={(e) => setUploadsPerMonth(Number(e.target.value))}
-              className="mt-2 w-full accent-blue-600"
-            />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-500">
-              <span>1 / mo</span>
-              <span>Prime avg (8)</span>
-              <span>14 / mo</span>
+
+            <div>
+              <div className="flex items-center justify-between text-sm">
+                <label htmlFor="highlight-slider" className="text-zinc-300">
+                  Edited Highlights Share
+                </label>
+                <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-emerald-300 ring-1 ring-emerald-400/20">
+                  {highlightPct}%
+                </span>
+              </div>
+              <input
+                id="highlight-slider"
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                value={highlightPct}
+                onChange={(e) => setHighlightPct(Number(e.target.value))}
+                className="dark-slider slider-emerald mt-3 w-full"
+              />
+              <div className="mt-2 flex justify-between text-[11px] text-zinc-500">
+                <span>0% (Casual)</span>
+                <span>30%</span>
+                <span>60%</span>
+              </div>
             </div>
           </div>
 
-          <div>
+          <div className="space-y-2.5 border-t border-white/[0.08] pt-4">
             <div className="flex items-center justify-between text-sm">
-              <label htmlFor="highlight-slider" className="font-medium text-slate-700">
-                Edited Highlights Share
-              </label>
-              <span className="rounded bg-emerald-100 px-2 py-0.5 font-mono text-xs font-bold text-emerald-800">
-                {highlightPct}%
-              </span>
-            </div>
-            <input
-              id="highlight-slider"
-              type="range"
-              min={0}
-              max={60}
-              step={5}
-              value={highlightPct}
-              onChange={(e) => setHighlightPct(Number(e.target.value))}
-              className="mt-2 w-full accent-emerald-600"
-            />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-500">
-              <span>0% (All Casual)</span>
-              <span>30%</span>
-              <span>60%</span>
-            </div>
-          </div>
-
-          <div className="space-y-2 border-t border-slate-200 pt-4">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-600">Actual Views (Nov 2023)</span>
-              <span className="font-mono font-semibold text-slate-900">
+              <span className="text-zinc-400">Actual Views (Nov 2023)</span>
+              <span className="font-mono font-medium tabular-nums text-zinc-200">
                 {actualTotal.toLocaleString()}
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-600">Simulated Views</span>
-              <span className="font-mono font-bold text-emerald-700">
+              <span className="text-zinc-400">Simulated Views</span>
+              <span className="font-mono font-semibold tabular-nums text-emerald-400">
                 {simTotal.toLocaleString()}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm shadow-2xs ring-1 ring-slate-200">
-              <span className="font-medium text-slate-700">Net Difference</span>
+            <div className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-sm">
+              <span className="text-zinc-300">Net Difference</span>
               <span
-                className={`font-mono font-bold ${
-                  diffViews >= 0 ? "text-emerald-700" : "text-rose-700"
+                className={`font-mono font-semibold tabular-nums ${
+                  diffViews >= 0 ? "text-emerald-400" : "text-rose-400"
                 }`}
               >
                 {diffViews >= 0 ? "+" : ""}
@@ -238,24 +242,26 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
           </div>
         </div>
 
-        {/* Interactive SVG Trajectory Chart */}
-        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 lg:col-span-8">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div className="flex flex-col justify-between rounded-xl border border-white/[0.07] bg-black/25 p-5 lg:col-span-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-4 bg-blue-600" /> Actual Cumulative
+                <span className="h-0.5 w-4 rounded-full bg-blue-400" /> Actual
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-4 border-t-2 border-dashed border-emerald-500" /> Simulated
+                <span className="h-0.5 w-4 border-t-2 border-dashed border-emerald-400" /> Simulated
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-0.5 border-l-2 border-dotted border-rose-500" /> Break (2020-12)
+                <span className="h-3 w-0.5 border-l-2 border-dotted border-rose-400" /> Break (2020-12)
               </span>
             </div>
             {activePoint && (
-              <div className="rounded bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">
-                <strong>{activePoint.month}</strong> | Actual: {activePoint.actualCum.toLocaleString()} | Sim:{" "}
-                {activePoint.simCum.toLocaleString()}
+              <div className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] tabular-nums text-zinc-300">
+                <span className="text-white">{activePoint.month}</span>
+                <span className="mx-1.5 text-zinc-600">|</span>
+                <span className="text-blue-300">{activePoint.actualCum.toLocaleString()}</span>
+                <span className="mx-1.5 text-zinc-600">vs</span>
+                <span className="text-emerald-300">{activePoint.simCum.toLocaleString()}</span>
               </div>
             )}
           </div>
@@ -265,7 +271,6 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
             className="h-auto w-full select-none"
             onMouseLeave={() => setHoverIdx(null)}
           >
-            {/* Horizontal grid & Y ticks */}
             {yTicks.map((tick) => {
               const y = yPos(tick);
               return (
@@ -275,7 +280,7 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                     y1={y}
                     x2={width - pad.right}
                     y2={y}
-                    stroke="#e2e8f0"
+                    stroke="rgba(255,255,255,0.07)"
                     strokeWidth={1}
                   />
                   <text
@@ -283,7 +288,7 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                     y={y + 4}
                     textAnchor="end"
                     fontSize={11}
-                    fill="#64748b"
+                    fill="#a1a1aa"
                   >
                     {tick === 0 ? "0" : `${(tick / 1000).toFixed(tick % 1000 === 0 ? 0 : 1)}k`}
                   </text>
@@ -291,33 +296,30 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
               );
             })}
 
-            {/* Shaded opportunity cost band */}
-            <polygon points={areaPoints} fill="#10b981" fillOpacity={0.14} />
+            <polygon points={areaPoints} fill="#34d399" fillOpacity={0.14} />
 
-            {/* Cadence break vertical line */}
             {breakIdx >= 0 && (
               <line
                 x1={xPos(breakIdx)}
                 y1={pad.top}
                 x2={xPos(breakIdx)}
                 y2={height - pad.bottom}
-                stroke="#ef4444"
-                strokeWidth={1.75}
+                stroke="#fb7185"
+                strokeWidth={1.6}
                 strokeDasharray="4 4"
+                opacity={0.9}
               />
             )}
 
-            {/* Curves */}
-            <path d={actualPath} fill="none" stroke="#2563eb" strokeWidth={2.5} />
+            <path d={actualPath} fill="none" stroke="#60a5fa" strokeWidth={2.5} />
             <path
               d={simPath}
               fill="none"
-              stroke="#10b981"
+              stroke="#34d399"
               strokeWidth={2.5}
               strokeDasharray="6 4"
             />
 
-            {/* Hover vertical guide & dots */}
             {hoverIdx !== null && (
               <g>
                 <line
@@ -325,25 +327,28 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                   y1={pad.top}
                   x2={xPos(hoverIdx)}
                   y2={height - pad.bottom}
-                  stroke="#94a3b8"
+                  stroke="rgba(255,255,255,0.28)"
                   strokeWidth={1}
                 />
                 <circle
                   cx={xPos(hoverIdx)}
                   cy={yPos(series[hoverIdx].actualCum)}
                   r={4.5}
-                  fill="#2563eb"
+                  fill="#60a5fa"
+                  stroke="#07090e"
+                  strokeWidth={1.5}
                 />
                 <circle
                   cx={xPos(hoverIdx)}
                   cy={yPos(series[hoverIdx].simCum)}
                   r={4.5}
-                  fill="#10b981"
+                  fill="#34d399"
+                  stroke="#07090e"
+                  strokeWidth={1.5}
                 />
               </g>
             )}
 
-            {/* X ticks */}
             {xTickIndices.map((idx) => (
               <text
                 key={series[idx].month}
@@ -351,13 +356,12 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                 y={height - 16}
                 textAnchor="middle"
                 fontSize={11}
-                fill="#64748b"
+                fill="#71717a"
               >
                 {series[idx].month}
               </text>
             ))}
 
-            {/* Invisible hover zones for smooth month inspection */}
             {series.map((d, i) => {
               const step = plotW / Math.max(1, series.length - 1);
               return (
@@ -368,6 +372,7 @@ export default function BurnoutSimulator({ monthly, ridge }: BurnoutSimulatorPro
                   width={step}
                   height={plotH}
                   fill="transparent"
+                  className="cursor-crosshair"
                   onMouseEnter={() => setHoverIdx(i)}
                 />
               );
