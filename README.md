@@ -3,7 +3,7 @@
 
 **Course:** DSA210 - Introduction to Data Science (Fall 2026)  
 **Author:** Abdul Rehman Muhammad (36077)  
-**Interactive Showcase:** [Live Vercel Dashboard]([dsa210-project-36077.ve](https://dsa210-project-36077.vercel.app/)) *(Next.js + Tailwind app in `web/`)*  
+**Interactive Showcase:** [Live Vercel Dashboard](https://dsa210-project-36077.vercel.app/) *(Next.js + Tailwind app in `web/`)*  
 **Notebooks:** [01 - EDA & Hypothesis Tests](notebooks/01_eda_and_hypothesis_tests.ipynb) | [02 - Machine Learning & Counterfactuals](notebooks/02_ml_modeling.ipynb)
 
 ---
