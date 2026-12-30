@@ -3,7 +3,7 @@
 
 **Course:** DSA210 - Introduction to Data Science (Fall 2026)  
 **Author:** Abdul Rehman Muhammad (36077)  
-**Interactive Showcase:** [Live Vercel Dashboard](https://YOUR-VERCEL-URL.vercel.app) *(Next.js + Tailwind app in `web/`)*  
+**Interactive Showcase:** [Live Vercel Dashboard]([dsa210-project-36077.ve](https://dsa210-project-36077.vercel.app/)) *(Next.js + Tailwind app in `web/`)*  
 **Notebooks:** [01 - EDA & Hypothesis Tests](notebooks/01_eda_and_hypothesis_tests.ipynb) | [02 - Machine Learning & Counterfactuals](notebooks/02_ml_modeling.ipynb)
 
 ---
@@ -216,7 +216,22 @@ I only started saving local clips consistently in 2023 (`2,295` clips saved in 2
 
 ---
 
-## 8. How to Reproduce
+### 8. Responsible Data Science & Privacy Checklist
+
+| Step | Project Audit |
+| :--- | :--- |
+| **Ask** | Exploratory single-creator study; no third parties are scored, ranked, or affected by predictions. |
+| **Collect & Consent** | 100% personal, self-owned logs (YouTube Studio, Fortnite Tracker, local capture folder). No third-party usernames, voice audio, or video files are published; `k`-anonymity, differential privacy, and IRB review do not apply to single-subject self-tracking. *(Note: `source_root` in `clips_metadata.csv` retains local Windows folder paths referencing the author's own name.)* |
+| **Explore (Dropped Rows)** | `459` corrupted/unplayable clips dropped from `2,769` total (`2,310` kept); `6` undated rows dropped from `130` YouTube videos (`124` kept); `5` multi-hour league streams excluded from the binary causal format test (`N = 119`) for a single clear treatment. |
+| **Model (Proxy Features)** | `file_size_mb` acts as a proxy for recording era/bitrate; dropping it changes unseen-session RF AUC minimally (`0.711` → `0.703`), ruling out bitrate drift as the main driver. |
+| **Evaluate (Calibration & Drift)** | Leak-free `StratifiedGroupKFold` and `TimeSeriesSplit` prevent peek-ahead bias. Unseen-session RF calibration (`src/run_ethics_calibration_audit.py`): Brier = `0.1818` vs. `0.1947` constant baseline (`ECE = 0.0675`). Bins `0.2–0.8` align within `0.019–0.032`, while `[0.8, 1.0]` (`n = 31`, `1.3%` of clips) exhibits extreme overconfidence (`0.843` predicted vs. `0.032` actual Post-Creator), highlighting false certainty on outlier Creator-era sessions. |
+| **Evaluate (Subgroup Errors)** | Moving from `t = 0.50` to `t = 0.18` narrows the Creator vs. Post-Creator error gap from **`0.095` vs. `0.701`** (`60.6 pp`) to **`0.356` vs. `0.266`** (`9.0 pp`). Weekday/weekend error stays balanced (`0.263` vs. `0.242` at `t = 0.50`; `0.345` vs. `0.308` at `t = 0.18`), while `17–21` Evening (`0.451` → `0.409`) and `00–11` Morning (`0.410` → `0.484`) carry the highest error rates; `22–23` Late shifts from `0.040` to `0.317`. Fortnite meta/SBMM changes and YouTube algorithm shifts represent unmodeled concept drift over 2018–2026. |
+| **Communicate (Null Results)** | All tests—including null/non-significant results (match volume vs. win rate `p = 0.3413`, weekday seasonality `p = 0.5428`, session K-Means `ARI = 0.000`, Outcome Model CI `[-9.8, +91.6]`)—are reported transparently without selective omission. |
+| **Reproduce** | Fixed `random_state=42` across scripts, pinned `requirements.txt`, MIT `LICENSE`, and 1-command `python run_pipeline.py` runner. |
+
+---
+
+## 9. How to Reproduce
 
 All processed CSVs are included in `data/processed/`. You can reproduce the full pipeline—all statistical tests, ML models, causal/unsupervised/time-series extensions, figures `01`–`10`, and the web JSON export—with one command:
 
